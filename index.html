@@ -343,31 +343,71 @@
   }
   .score-next-box strong { color: #F2DFB8; }
 
-  /* Sliders */
+  /* Wheel Stepper Controls (Mobile-friendly +/-) */
   .wheel-row {
-    display: grid;
-    grid-template-columns: 155px 1fr 40px;
+    display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 12px;
-    padding: 9px 0;
+    padding: 11px 0;
     border-bottom: 1px solid var(--surface-sub);
   }
   .wheel-row:last-child { border-bottom: none; }
-  .wheel-name { font-size: 13px; font-weight: 600; color: var(--ink); }
-  .wheel-hint { font-size: 11px; color: var(--ink-muted); display: block; font-weight: 400; }
-  .wheel-val {
-    font-size: 15px;
+  .wheel-info { flex: 1; min-width: 0; }
+  .wheel-name { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .wheel-hint { font-size: 11px; color: var(--ink-muted); display: block; font-weight: 400; margin-top: 1px; }
+  .wheel-mini-bar {
+    height: 5px;
+    background: #ECEAE2;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 6px;
+    max-width: 220px;
+  }
+  .wheel-mini-fill {
+    height: 100%;
+    background: var(--navy);
+    border-radius: 99px;
+    transition: width 0.15s ease;
+  }
+  .stepper-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .step-pm {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-sub);
+    color: var(--navy);
+    font-size: 20px;
     font-weight: 700;
-    text-align: right;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .step-pm:hover:not(:disabled) { background: var(--navy-soft); border-color: var(--navy); }
+  .step-pm:active:not(:disabled) { background: var(--navy); color: #fff; }
+  .step-pm:disabled { opacity: 0.35; cursor: not-allowed; }
+  .wheel-val {
+    min-width: 32px;
+    font-size: 17px;
+    font-weight: 800;
+    text-align: center;
     color: var(--navy);
     font-variant-numeric: tabular-nums;
   }
-  input[type="range"] {
-    width: 100%;
-    accent-color: var(--navy);
-    cursor: pointer;
-    height: 6px;
-  }
+  .sticky-col { position: sticky; top: 82px; }
+  @media (max-width: 860px) { .sticky-col { position: static; } }
 
   /* Quiz Items */
   .quiz-group-title {
@@ -398,7 +438,7 @@
     gap: 6px;
   }
   .likert button {
-    padding: 6px 4px;
+    padding: 8px 4px;
     border-radius: 6px;
     border: 1px solid var(--border);
     background: var(--surface-sub);
@@ -406,6 +446,8 @@
     color: var(--ink-sub);
     cursor: pointer;
     font-family: inherit;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
     transition: all 0.12s ease;
   }
   .likert button:hover { border-color: var(--navy); color: var(--navy); }
@@ -796,7 +838,7 @@
             <span>① バランス・ホイール（現状満足度 1〜10）</span>
             <span class="pill pill-navy" id="wheelAvgBadge">平均 5.0</span>
           </div>
-          <p class="card-sub">仕事だけでなく人生全体の調和を見る指標です（Unit 20）。今の実感値で動かしてください。</p>
+          <p class="card-sub">仕事だけでなく人生全体の調和を見る指標です（Unit 20）。「−」「＋」で今の実感値を選んでください。</p>
           <div id="wheelSliders"></div>
         </div>
 
@@ -810,7 +852,7 @@
         </div>
       </div>
 
-      <div style="position: sticky; top: 82px;">
+      <div class="sticky-col">
         <div class="card">
           <div class="card-title">バランス・ホイール図</div>
           <p class="card-sub">へこんでいる領域ほど、現状の外側にゴールを置く余地があります。</p>
@@ -1010,7 +1052,6 @@
 </main>
 
 <div class="toast" id="toast"></div>
-<canvas id="exportCanvas" width="1200" height="1600" style="display:none;"></canvas>
 
 <script>
 // ============================================================
@@ -1337,7 +1378,7 @@ function renderAll() {
   renderStep5();
 }
 
-function renderStep1() {
+function renderStep1Summary() {
   const diag = computeDiagnostics();
 
   // Hero card
@@ -1361,41 +1402,10 @@ function renderStep1() {
     <div class="score-next-box"><strong>次の一手：</strong>${diag.nextAction}</div>
   `;
 
-  // Wheel sliders
   document.getElementById('wheelAvgBadge').textContent = `平均 ${diag.wheelAvg} / 10`;
-  document.getElementById('wheelSliders').innerHTML = WHEEL_AREAS.map(a => `
-    <div class="wheel-row">
-      <div class="wheel-name">${a.label}<span class="wheel-hint">${a.hint}</span></div>
-      <input type="range" min="1" max="10" value="${state.wheel[a.id]}" oninput="updateWheel('${a.id}', this.value)">
-      <div class="wheel-val">${state.wheel[a.id]}</div>
-    </div>
-  `).join('');
 
-  // Quiz
   const answered = QUIZ_QUESTIONS.filter(q => state.quiz[q.id] >= 1 && state.quiz[q.id] <= 5).length;
   document.getElementById('quizProgressBadge').textContent = `${answered}/${QUIZ_QUESTIONS.length} 回答済`;
-
-  let qHtml = '';
-  QUIZ_AXES.forEach(ax => {
-    const qs = QUIZ_QUESTIONS.filter(q => q.axis === ax.id);
-    qHtml += `<div class="quiz-group-title"><span>${ax.label}</span><span>${ax.unit}</span></div>`;
-    qs.forEach(q => {
-      const val = Number(state.quiz[q.id] || 3);
-      qHtml += `
-        <div class="quiz-item">
-          <div class="quiz-q">${q.text}</div>
-          <div class="likert">
-            ${[1,2,3,4,5].map(n => `
-              <button class="${val === n ? 'selected' : ''}" onclick="updateQuiz('${q.id}', ${n})">
-                ${n}${n===1?' 全く':n===3?' どちらとも':n===5?' 非常に':''}
-              </button>
-            `).join('')}
-          </div>
-        </div>
-      `;
-    });
-  });
-  document.getElementById('quizContainer').innerHTML = qHtml;
 
   // Radar & Bars
   document.getElementById('radarStep1').innerHTML = buildRadarSVG(290);
@@ -1412,6 +1422,51 @@ function renderStep1() {
       </div>
     `;
   }).join('');
+}
+
+function renderStep1() {
+  renderStep1Summary();
+
+  // Wheel +/- controls (built cleanly, updated in-place on click to avoid WKWebView DOM churn)
+  document.getElementById('wheelSliders').innerHTML = WHEEL_AREAS.map(a => {
+    const v = Number(state.wheel[a.id] || 5);
+    return `
+      <div class="wheel-row" data-wheel-row="${a.id}">
+        <div class="wheel-info">
+          <div class="wheel-name">${a.label}<span class="wheel-hint">${a.hint}</span></div>
+          <div class="wheel-mini-bar"><div class="wheel-mini-fill" id="wheel-bar-${a.id}" style="width:${v * 10}%;"></div></div>
+        </div>
+        <div class="stepper-ctrl">
+          <button type="button" class="step-pm" id="wheel-minus-${a.id}" aria-label="${a.label}を減らす" ${v <= 1 ? 'disabled' : ''} onclick="stepWheel('${a.id}', -1)">−</button>
+          <div class="wheel-val" id="wheel-val-${a.id}">${v}</div>
+          <button type="button" class="step-pm" id="wheel-plus-${a.id}" aria-label="${a.label}を増やす" ${v >= 10 ? 'disabled' : ''} onclick="stepWheel('${a.id}', 1)">＋</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  // Quiz
+  let qHtml = '';
+  QUIZ_AXES.forEach(ax => {
+    const qs = QUIZ_QUESTIONS.filter(q => q.axis === ax.id);
+    qHtml += `<div class="quiz-group-title"><span>${ax.label}</span><span>${ax.unit}</span></div>`;
+    qs.forEach(q => {
+      const val = Number(state.quiz[q.id] || 3);
+      qHtml += `
+        <div class="quiz-item" data-quiz-id="${q.id}">
+          <div class="quiz-q">${q.text}</div>
+          <div class="likert">
+            ${[1,2,3,4,5].map(n => `
+              <button type="button" data-q="${q.id}" data-v="${n}" class="${val === n ? 'selected' : ''}" onclick="updateQuiz('${q.id}', ${n})">
+                ${n}${n===1?' 全く':n===3?' どちらとも':n===5?' 非常に':''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    });
+  });
+  document.getElementById('quizContainer').innerHTML = qHtml;
 }
 
 function renderStep2() {
@@ -1646,6 +1701,7 @@ function goStep(n) {
   document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
   document.getElementById(`panel-${n}`).classList.add('active');
   document.querySelector(`.step-tab[data-step="${n}"]`).classList.add('active');
+  if (n === 2) renderStep2();
   if (n === 5) renderStep5();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
@@ -1655,17 +1711,32 @@ function updateUserName(val) {
   saveState();
 }
 
-function updateWheel(id, val) {
-  state.wheel[id] = Number(val);
+function stepWheel(id, delta) {
+  const cur = Number(state.wheel[id] || 5);
+  const next = Math.max(1, Math.min(10, cur + delta));
+  if (next === cur) return;
+  state.wheel[id] = next;
   saveState();
-  renderStep1();
-  renderStep2();
+  // In-place lightweight DOM update (no innerHTML rebuild of buttons!)
+  const valEl = document.getElementById(`wheel-val-${id}`);
+  const barEl = document.getElementById(`wheel-bar-${id}`);
+  const minusEl = document.getElementById(`wheel-minus-${id}`);
+  const plusEl = document.getElementById(`wheel-plus-${id}`);
+  if (valEl) valEl.textContent = next;
+  if (barEl) barEl.style.width = `${next * 10}%`;
+  if (minusEl) minusEl.disabled = next <= 1;
+  if (plusEl) plusEl.disabled = next >= 10;
+  renderStep1Summary();
 }
 
 function updateQuiz(id, val) {
   state.quiz[id] = Number(val);
   saveState();
-  renderStep1();
+  // In-place button highlight update (no DOM rebuild!)
+  document.querySelectorAll(`button[data-q="${id}"]`).forEach(btn => {
+    btn.classList.toggle('selected', Number(btn.dataset.v) === Number(val));
+  });
+  renderStep1Summary();
 }
 
 function updateGoal(id, field, val) {
@@ -1907,7 +1978,9 @@ function importJsonData(event) {
 }
 
 function downloadPngCard() {
-  const canvas = document.getElementById('exportCanvas');
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 1600;
   const ctx = canvas.getContext('2d');
   const W = canvas.width;
   const H = canvas.height;
@@ -2071,6 +2144,8 @@ function downloadPngCard() {
   canvas.toBlob((blob) => {
     const name = (state.userName || 'card').replace(/[\\/:*?"<>|\s]/g, '_');
     triggerDownload(blob, `comfort_zone_card_${name}.png`);
+    canvas.width = 0;
+    canvas.height = 0;
     showToast('高解像度の診断カード画像（PNG）を保存しました！');
   }, 'image/png');
 }
