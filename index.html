@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COMFORT ZONE STUDIO — 未来構築・コンフォートゾーン診断ワークブック</title>
+<style>
+  :root {
+    --bg: #F6F5F0;
+    --surface: #FFFFFF;
+    --surface-sub: #FAF9F5;
+    --border: #E4E1D8;
+    --border-strong: #CFCBC0;
+    --ink: #17202E;
+    --ink-sub: #4F5A6B;
+    --ink-muted: #7C8696;
+    --navy: #1B365D;
+    --navy-light: #2A4F84;
+    --navy-soft: #EEF3F9;
+    --gold: #A98245;
+    --gold-soft: #FBF6EC;
+    --ok: #1D7356;
+    --ok-soft: #ECF7F2;
+    --warn: #B26E16;
+    --warn-soft: #FDF5E8;
+    --ng: #B83838;
+    --ng-soft: #FDEEEE;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --shadow: 0 2px 10px rgba(23, 32, 46, 0.04);
+    --shadow-md: 0 8px 24px rgba(23, 32, 46, 0.07);
+    --font-sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: "Hiragino Mincho ProN", "YuMincho", Georgia, serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Header */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .topbar-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--navy);
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+    letter-spacing: 0.02em;
+  }
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .name-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-sub);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+  }
+  .name-input-wrap label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .name-input-wrap input {
+    border: none;
+    background: transparent;
+    font-size: 13px;
+    color: var(--ink);
+    width: 110px;
+    outline: none;
+    font-family: inherit;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink);
+    transition: all 0.15s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .btn:hover { background: var(--surface-sub); border-color: var(--ink-muted); }
+  .btn-primary {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .btn-primary:hover { background: var(--navy-light); border-color: var(--navy-light); }
+  .btn-gold {
+    background: var(--gold);
+    color: #fff;
+    border-color: var(--gold);
+  }
+  .btn-gold:hover { opacity: 0.92; }
+  .btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-sub);
+  }
+  .btn-ghost:hover { background: var(--surface-sub); color: var(--ink); }
+  .btn-sm { padding: 5px 10px; font-size: 12px; }
+  .btn-lg { padding: 12px 20px; font-size: 14px; }
+
+  /* Stepper */
+  .stepper-wrap {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .stepper {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    overflow-x: auto;
+    gap: 4px;
+  }
+  .step-tab {
+    flex: 1 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    border-bottom: 2.5px solid transparent;
+    color: var(--ink-muted);
+    font-family: inherit;
+    text-align: left;
+    transition: all 0.15s ease;
+  }
+  .step-tab:hover { color: var(--ink); background: var(--surface-sub); }
+  .step-tab.active {
+    color: var(--navy);
+    border-bottom-color: var(--navy);
+  }
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-tab.active .step-num {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .step-label-main { font-size: 13px; font-weight: 700; display: block; line-height: 1.2; }
+  .step-label-sub { font-size: 11px; color: var(--ink-muted); display: block; margin-top: 2px; }
+
+  /* Layout */
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 20px 80px;
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .section-head {
+    margin-bottom: 22px;
+  }
+  .section-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 14px;
+    color: var(--ink-sub);
+  }
+
+  /* Cards & Grid */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .grid-equal {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 860px) {
+    .grid-2, .grid-equal { grid-template-columns: 1fr; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px;
+    box-shadow: var(--shadow);
+    margin-bottom: 20px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .card-sub {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 16px;
+  }
+
+  /* Hero Score Card (F0127: One clear primary number) */
+  .score-hero {
+    background: linear-gradient(135deg, #172A46 0%, #1F3E68 100%);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 26px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-md);
+  }
+  .score-hero-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+  .score-kicker {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: #D9C08F;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .score-big-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .score-big {
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+  .score-denom {
+    font-size: 16px;
+    color: rgba(255,255,255,0.65);
+    font-weight: 600;
+  }
+  .score-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(217, 192, 143, 0.2);
+    color: #F2DFB8;
+    border: 1px solid rgba(217, 192, 143, 0.4);
+  }
+  .score-verdict {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.92);
+    margin-bottom: 14px;
+  }
+  .score-next-box {
+    background: rgba(255,255,255,0.09);
+    border-left: 3px solid #D9C08F;
+    padding: 12px 14px;
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    font-size: 13px;
+    color: #fff;
+  }
+  .score-next-box strong { color: #F2DFB8; }
+
+  /* Sliders */
+  .wheel-row {
+    display: grid;
+    grid-template-columns: 155px 1fr 40px;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--surface-sub);
+  }
+  .wheel-row:last-child { border-bottom: none; }
+  .wheel-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .wheel-hint { font-size: 11px; color: var(--ink-muted); display: block; font-weight: 400; }
+  .wheel-val {
+    font-size: 15px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--navy);
+    cursor: pointer;
+    height: 6px;
+  }
+
+  /* Quiz Items */
+  .quiz-group-title {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: var(--navy-soft);
+    padding: 6px 12px;
+    border-radius: var(--radius-sm);
+    margin: 16px 0 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .quiz-group-title:first-child { margin-top: 0; }
+  .quiz-item {
+    padding: 10px 0;
+    border-bottom: 1px solid #F0EEE7;
+  }
+  .quiz-item:last-child { border-bottom: none; }
+  .quiz-q {
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .likert {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+  }
+  .likert button {
+    padding: 6px 4px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    font-size: 11.5px;
+    color: var(--ink-sub);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.12s ease;
+  }
+  .likert button:hover { border-color: var(--navy); color: var(--navy); }
+  .likert button.selected {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+    font-weight: 700;
+  }
+
+  /* Axis Bars */
+  .axis-row { margin-bottom: 12px; }
+  .axis-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    margin-bottom: 4px;
+  }
+  .axis-name { font-weight: 600; color: var(--ink); }
+  .axis-score { font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .bar-track {
+    height: 8px;
+    background: #ECEAE2;
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  /* Radar */
+  .radar-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 6px 0;
+  }
+
+  /* Form Controls */
+  .field { margin-bottom: 14px; }
+  .field label {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-sub);
+    margin-bottom: 5px;
+  }
+  textarea, input[type="text"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    line-height: 1.6;
+    transition: border-color 0.15s;
+  }
+  textarea:focus, input[type="text"]:focus, select:focus {
+    outline: none;
+    border-color: var(--navy);
+  }
+
+  /* Goal Cards */
+  .goal-item {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--surface-sub);
+  }
+  .goal-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .goal-cat {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .goal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 12px;
+  }
+  @media (max-width: 720px) { .goal-grid { grid-template-columns: 1fr; } }
+
+  /* Tags / Badges */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); }
+  .pill-ng { background: var(--ng-soft); color: var(--ng); }
+  .pill-navy { background: var(--navy-soft); color: var(--navy); }
+  .pill-gold { background: var(--gold-soft); color: var(--gold); }
+
+  /* Self-talk rewrite cards */
+  .st-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    margin-bottom: 12px;
+    background: var(--surface-sub);
+  }
+  .st-arrow {
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+    margin: 6px 0;
+  }
+
+  /* 11 Rules Checklist */
+  .rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .rule-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface-sub);
+    font-size: 12.5px;
+  }
+  .rule-row.pass { background: var(--ok-soft); border-color: #C7E8DB; }
+  .rule-row.fail { background: var(--ng-soft); border-color: #F3CACA; }
+  .rule-row.warn { background: var(--warn-soft); border-color: #F0DDBB; }
+  .rule-name { font-weight: 700; color: var(--ink); }
+  .rule-tip { font-size: 11.5px; color: var(--ink-sub); margin-top: 2px; }
+
+  /* Rehearsal Theater */
+  .rehearsal-box {
+    background: #141E2E;
+    color: #F4F1EA;
+    border-radius: var(--radius);
+    padding: 32px 28px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .rehearsal-timer {
+    font-size: 46px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+    color: #E3C792;
+    margin: 12px 0;
+  }
+  .rehearsal-quote {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    line-height: 1.9;
+    max-width: 680px;
+    margin: 18px auto;
+    color: #FFFFFF;
+    white-space: pre-wrap;
+  }
+  .rehearsal-emotion {
+    font-size: 13px;
+    color: #B7C4D8;
+    margin-bottom: 16px;
+  }
+
+  /* Export Bar */
+  .export-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+  @media (max-width: 820px) { .export-grid { grid-template-columns: repeat(2, 1fr); } }
+  .export-card {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 16px;
+    background: var(--surface);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .export-card:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .export-card-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+  .export-card-desc {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+
+  /* Footer nav */
+  .step-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--ink);
+    color: #fff;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-md);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: all 0.2s ease;
+    z-index: 999;
+  }
+  .toast.show { opacity: 1; transform: none; }
+
+  /* Printable Report Preview */
+  .report-sheet {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 14px;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .report-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .report-meta {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: right;
+  }
+  .report-section {
+    margin-bottom: 24px;
+    page-break-inside: avoid;
+  }
+  .report-section h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    border-left: 3.5px solid var(--gold);
+    padding-left: 10px;
+    margin-bottom: 12px;
+  }
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .report-table th, .report-table td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  .report-table th {
+    background: var(--surface-sub);
+    color: var(--ink-sub);
+    font-weight: 700;
+    width: 18%;
+  }
+
+  /* Print Styles */
+  @media print {
+    body { background: #fff; }
+    .topbar, .stepper-wrap, .no-print, .step-footer, .toast { display: none !important; }
+    .container { padding: 0; max-width: 100%; }
+    .panel { display: none !important; }
+    #panel-5 { display: block !important; }
+    .report-sheet {
+      border: none;
+      box-shadow: none;
+      padding: 0;
+    }
+    .score-hero {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .pill, .bar-fill, .rule-row {
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<header class="topbar no-print">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-title">COMFORT ZONE STUDIO</div>
+      <div class="brand-sub">未来構築・コンフォートゾーン診断 ＆ 実践ワークブック</div>
+    </div>
+    <div class="topbar-actions">
+      <div class="name-input-wrap">
+        <label for="userName">お名前</label>
+        <input type="text" id="userName" placeholder="例：井田" oninput="updateUserName(this.value)">
+      </div>
+      <button class="btn btn-sm" onclick="loadSampleData()" title="記入例を入れて動作とレポートを確認">サンプルで試す</button>
+      <button class="btn btn-sm btn-ghost" onclick="resetAll()">初期化</button>
+    </div>
+  </div>
+</header>
+
+<!-- Stepper -->
+<nav class="stepper-wrap no-print" aria-label="ワークのステップ">
+  <div class="stepper">
+    <button class="step-tab active" data-step="1" onclick="goStep(1)">
+      <span class="step-num">1</span>
+      <span><span class="step-label-main">現状診断</span><span class="step-label-sub">ホイール＆15問検査</span></span>
+    </button>
+    <button class="step-tab" data-step="2" onclick="goStep(2)">
+      <span class="step-num">2</span>
+      <span><span class="step-label-main">ゴール設計</span><span class="step-label-sub">現状の外側を描く</span></span>
+    </button>
+    <button class="step-tab" data-step="3" onclick="goStep(3)">
+      <span class="step-num">3</span>
+      <span><span class="step-label-main">思考の書き換え</span><span class="step-label-sub">セルフ・トーク4段階</span></span>
+    </button>
+    <button class="step-tab" data-step="4" onclick="goStep(4)">
+      <span class="step-num">4</span>
+      <span><span class="step-label-main">アファメーション</span><span class="step-label-sub">11ルール自動検査</span></span>
+    </button>
+    <button class="step-tab" data-step="5" onclick="goStep(5)">
+      <span class="step-num">5</span>
+      <span><span class="step-label-main">リハーサル＆出力</span><span class="step-label-sub">PDF・PNG・MD保存</span></span>
+    </button>
+  </div>
+</nav>
+
+<main class="container">
+
+  <!-- STEP 1: 現状診断 -->
+  <section id="panel-1" class="panel active">
+    <div class="section-head">
+      <div class="section-kicker">Step 1 / Unit 2–9, 20</div>
+      <h1 class="section-title">今のコンフォートゾーンを可視化する</h1>
+      <p class="section-desc">人生の8領域（バランス・ホイール）と、マインドの5軸（15問）から「現状維持の引力」と「未来への拡張度」を診断します。</p>
+    </div>
+
+    <!-- Hero Score Summary -->
+    <div class="score-hero" id="step1Hero"></div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>① バランス・ホイール（現状満足度 1〜10）</span>
+            <span class="pill pill-navy" id="wheelAvgBadge">平均 5.0</span>
+          </div>
+          <p class="card-sub">仕事だけでなく人生全体の調和を見る指標です（Unit 20）。今の実感値で動かしてください。</p>
+          <div id="wheelSliders"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>② コンフォートゾーン拡張度チェック（全15問）</span>
+            <span class="pill pill-gold" id="quizProgressBadge">15/15 回答済</span>
+          </div>
+          <p class="card-sub">1＝まったく当てはまらない 〜 5＝非常に当てはまる</p>
+          <div id="quizContainer"></div>
+        </div>
+      </div>
+
+      <div style="position: sticky; top: 82px;">
+        <div class="card">
+          <div class="card-title">バランス・ホイール図</div>
+          <p class="card-sub">へこんでいる領域ほど、現状の外側にゴールを置く余地があります。</p>
+          <div class="radar-wrap" id="radarStep1"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">マインド5軸の検査スコア</div>
+          <p class="card-sub">高いほど「ゴール側のコンフォートゾーン」が機能しています。</p>
+          <div id="axisBarsStep1"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <span style="font-size:12px; color:var(--ink-muted);">入力内容はブラウザに自動保存されます</span>
+      <button class="btn btn-primary btn-lg" onclick="goStep(2)">Step 2：現状の外側のゴールを設計する →</button>
+    </div>
+  </section>
+
+  <!-- STEP 2: ゴール設計 -->
+  <section id="panel-2" class="panel">
+    <div class="section-head">
+      <div class="section-kicker">Step 2 / Unit 10, 11, 14, 15, 19, 20</div>
+      <h1 class="section-title">「現状の外側」にバランスよくゴールを置く</h1>
+      <p class="section-desc">今の延長線上（理想的な現状）や「〜ねばならない」は現状を強化するだけです。達成方法が今はわからなくてもOK。「心からしたいこと（Want to）」だけで描きます。</p>
+    </div>
+
+    <div class="card" id="goalAuditBanner" style="border-left: 4px solid var(--navy);"></div>
+
+    <div id="goalsList"></div>
+
+    <div class="card">
+      <div class="card-title">さらに先のゴール（Unit 19, 21）</div>
+      <p class="card-sub">上記のゴールがすべて「当たり前」になったとき、さらにその先で誰のために・どんな世界をつくりたいですか？</p>
+      <div class="field">
+        <label for="beyondGoal">さらに先の未来（奉仕・社会への貢献・リーダーとしてのビジョン）</label>
+        <textarea id="beyondGoal" rows="3" placeholder="例：自分だけでなく、関わる仲間や次世代が『自分の可能性に制限をかけずに挑戦できる環境』を社会に広げている。" oninput="state.beyondGoal = this.value; saveState(); renderGoalAudit();"></textarea>
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button class="btn" onclick="goStep(1)">← Step 1 に戻る</button>
+      <button class="btn btn-primary btn-lg" onclick="goStep(3)">Step 3：セルフ・トークを書き換える →</button>
+    </div>
+  </section>
+
+  <!-- STEP 3: 思考の書き換え -->
+  <section id="panel-3" class="panel">
+    <div class="section-head">
+      <div class="section-kicker">Step 3 / Unit 6, 8, 16</div>
+      <h1 class="section-title">セルフ・トークとドリームキラーを書き換える</h1>
+      <p class="section-desc">言葉（Words）→ 映像（Picture）→ 感情（Emotion）が自己イメージを決めます。ネガティブな口癖や他人の評価を、第4段階の「新しいイメージ」へ変換します。</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>セルフ・トーク 4段階変換ワーク（Unit 8, 16）</span>
+        <button class="btn btn-sm btn-primary" onclick="addSelfTalk()">＋ 項目を追加</button>
+      </div>
+      <p class="card-sub">失敗したときは「これは自分らしくない。次はこうする」と即座に切り替え、自分へのネガティブな語りかけを禁止します。</p>
+      <div id="selfTalkList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>ドリームキラー選別メモ（Unit 8）</span>
+      </div>
+      <p class="card-sub">周囲の「善意の現実論」はすべて“過去のあなた”に対する評価です。距離の取り方や受け流し方を決めておきます。</p>
+      <div class="grid-equal">
+        <div class="field">
+          <label for="dkSource">つい影響を受けやすい言葉・相手（過去の評価）</label>
+          <textarea id="dkSource" rows="3" placeholder="例：『今のままで十分じゃないか』『そんなの現実的じゃないよ』という周囲の常識論" oninput="state.dkSource = this.value; saveState();"></textarea>
+        </div>
+        <div class="field">
+          <label for="dkFilter">選別ルール（未来の自分からどう返すか）</label>
+          <textarea id="dkFilter" rows="3" placeholder="例：『心配してくれてありがとう。でも私の基準は未来にある』と心の中で流し、ゴールは秘密にする。" oninput="state.dkFilter = this.value; saveState();"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button class="btn" onclick="goStep(2)">← Step 2 に戻る</button>
+      <button class="btn btn-primary btn-lg" onclick="goStep(4)">Step 4：アファメーション11ルール検査へ →</button>
+    </div>
+  </section>
+
+  <!-- STEP 4: アファメーション ＆ 11ルール自動検査 -->
+  <section id="panel-4" class="panel">
+    <div class="section-head">
+      <div class="section-kicker">Step 4 / Unit 12, 18</div>
+      <h1 class="section-title">アファメーション作成 ＆ 11ルール自動検査</h1>
+      <p class="section-desc">言葉で未来をリハーサルします。入力すると『新版 コンフォートゾーンの作り方』Unit 18 の<strong>11のルール</strong>に沿ってリアルタイムで自動検査します。</p>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>あなたのアファメーション</span>
+            <button class="btn btn-sm" onclick="insertAffTemplate()">良い例文を挿入</button>
+          </div>
+          <p class="card-sub">すでにゴールを達成し、くつろいで活躍している「今の自分」として書いてください。</p>
+          <div class="field">
+            <label for="affMain">メイン・アファメーション（声に出して毎日読む文章）</label>
+            <textarea id="affMain" rows="7" placeholder="例：私は毎日、自分の才能を最大限に活かして世の中に大きな価値を届けており、その手応えに深い喜びと誇りを感じている。信頼できる仲間と穏やかに笑い合いながら、時間にも経済にも豊かな余裕を持って、家族との大切な時間を楽しんでいる。" oninput="state.affMain = this.value; saveState(); renderAffAudit();"></textarea>
+          </div>
+          <div class="field">
+            <label for="affEmotionMemory">借りてくる「過去の誇らしい情動記憶」（Unit 17）</label>
+            <textarea id="affEmotionMemory" rows="3" placeholder="例：大きな仕事をやり遂げて心から感謝されたときの、胸が熱くなる誇らしさと爽快感。" oninput="state.affEmotionMemory = this.value; saveState();"></textarea>
+          </div>
+          <label style="display:flex; align-items:center; gap:8px; font-size:13px; cursor:pointer; padding:10px 12px; background:var(--surface-sub); border:1px solid var(--border); border-radius:var(--radius-sm);">
+            <input type="checkbox" id="affSecret" onchange="state.affSecret = this.checked; saveState(); renderAffAudit();">
+            <span><strong>ルール⑪ 秘密にする：</strong>この個人的なアファメーションは他人に安易に見せず、自分の内側で育てる</span>
+          </label>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-title">
+            <span>11ルール自動検査結果</span>
+            <span class="pill pill-navy" id="affScoreBadge">0 / 11 クリア</span>
+          </div>
+          <p class="card-sub" id="affAuditSummary">文章を入力すると自動で検査されます。</p>
+          <div class="rule-list" id="affRuleList"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-footer">
+      <button class="btn" onclick="goStep(3)">← Step 3 に戻る</button>
+      <button class="btn btn-primary btn-lg" onclick="goStep(5)">Step 5：未来の記憶リハーサル ＆ 結果出力へ →</button>
+    </div>
+  </section>
+
+  <!-- STEP 5: 未来の記憶リハーサル ＆ 総合レポート出力 -->
+  <section id="panel-5" class="panel">
+    <div class="section-head no-print">
+      <div class="section-kicker">Step 5 / Unit 12, 13, 17 — Export & Rehearsal</div>
+      <h1 class="section-title">未来の記憶リハーサル ＆ 検査結果の出力</h1>
+      <p class="section-desc">公式 <strong>I × V = R（イメージ × 臨場感 ＝ リアリティー）</strong> を実践し、診断・作成結果をPDF・PNG画像・Markdown・JSONの4形式で出力できます。</p>
+    </div>
+
+    <!-- Rehearsal Timer -->
+    <div class="rehearsal-box no-print">
+      <div style="font-size:11px; letter-spacing:0.14em; color:#D9C08F; font-weight:700;">I × V = R  VISUALIZATION REHEARSAL</div>
+      <div class="rehearsal-timer" id="timerDisplay">01:00</div>
+      <div class="rehearsal-emotion" id="rehearsalEmotionPreview"></div>
+      <div class="rehearsal-quote" id="rehearsalAffPreview"></div>
+      <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin-top:18px;">
+        <button class="btn btn-gold" id="timerToggleBtn" onclick="toggleTimer()">リハーサル開始（60秒）</button>
+        <button class="btn" onclick="setTimerSeconds(60)">1分</button>
+        <button class="btn" onclick="setTimerSeconds(180)">3分</button>
+        <button class="btn" onclick="resetTimer()">リセット</button>
+      </div>
+    </div>
+
+    <!-- 4 Export Actions -->
+    <div class="export-grid no-print">
+      <button class="export-card" onclick="window.print()">
+        <div class="export-card-title">1. PDF保存 / 印刷</div>
+        <div class="export-card-desc">下のA4検査レポートをそのままPDF保存または印刷します。面談・配布に最適。</div>
+      </button>
+      <button class="export-card" onclick="downloadPngCard()">
+        <div class="export-card-title">2. 診断カード画像（PNG）</div>
+        <div class="export-card-desc">スコア・レーダーチャート・ゴールを1枚の高解像度画像として保存。LINE等で共有可。</div>
+      </button>
+      <button class="export-card" onclick="copyMarkdownReport()">
+        <div class="export-card-title">3. Markdownコピー / 保存</div>
+        <div class="export-card-desc">Obsidian・Notion・LINEに貼れる構造化テキストをコピー（.md保存ボタンも下に用意）。</div>
+      </button>
+      <button class="export-card" onclick="exportJsonData()">
+        <div class="export-card-title">4. データ保存（JSON）</div>
+        <div class="export-card-desc">入力データを丸ごと保存。別の端末への移行や、数ヶ月後の再診断比較に使えます。</div>
+      </button>
+    </div>
+
+    <div class="no-print" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px; align-items:center;">
+      <button class="btn btn-sm" onclick="downloadMarkdownReport()">Markdownファイル（.md）をダウンロード</button>
+      <label class="btn btn-sm" style="cursor:pointer;">
+        JSONデータを読み込む
+        <input type="file" accept=".json" style="display:none;" onchange="importJsonData(event)">
+      </label>
+      <span style="font-size:12px; color:var(--ink-muted);">※ このHTMLファイル1つをそのまま人に渡せば、相手も登録不要・オフラインで使えます。</span>
+    </div>
+
+    <!-- Printable Report Sheet -->
+    <article class="report-sheet" id="reportSheet"></article>
+
+    <div class="step-footer no-print">
+      <button class="btn" onclick="goStep(4)">← Step 4 に戻る</button>
+      <button class="btn btn-primary" onclick="goStep(1)">Step 1（現状診断）へ戻る</button>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<canvas id="exportCanvas" width="1200" height="1600" style="display:none;"></canvas>
+
+<script>
+// ============================================================
+// DATA DEFINITIONS (Based on 新版 コンフォートゾーンの作り方)
+// ============================================================
+const WHEEL_AREAS = [
+  { id: 'career',  label: '仕事・キャリア',   hint: 'やりがい・役割・挑戦' },
+  { id: 'finance', label: 'お金・財産',       hint: '収入・資産・経済的自由' },
+  { id: 'health',  label: '健康・メンタル',   hint: '体力・睡眠・精神的安定' },
+  { id: 'family',  label: '家族・パートナー', hint: '家庭・結婚・大切な人' },
+  { id: 'time',    label: '時間・余暇',       hint: '自由時間・趣味・遊び' },
+  { id: 'growth',  label: '学び・教育',       hint: '知識・スキル・自己成長' },
+  { id: 'social',  label: '人間関係・仲間',   hint: 'コミュニティ・信頼関係' },
+  { id: 'contrib', label: '社会性・貢献',     hint: '奉仕・世の中への影響力' }
+];
+
+const QUIZ_AXES = [
+  { id: 'goal',     label: 'ゴール駆動力（現状の外側）',   unit: 'Unit 10, 11, 14' },
+  { id: 'wantto',   label: 'Want to 比率（建設的動機）',  unit: 'Unit 15' },
+  { id: 'selftalk', label: 'セルフ・トークの質',             unit: 'Unit 6, 16' },
+  { id: 'efficacy', label: 'エフィカシー（自己効力感）',     unit: 'Unit 7, 16' },
+  { id: 'shield',   label: 'ドリームキラー耐性',             unit: 'Unit 8' }
+];
+
+// reverse: true means higher agreement = LOWER comfort-zone expansion
+const QUIZ_QUESTIONS = [
+  // goal
+  { id: 'q1', axis: 'goal', reverse: false, text: '今のやり方では達成方法がまだ見えないような、大きな未来のゴールを持っている' },
+  { id: 'q2', axis: 'goal', reverse: true,  text: '目標を立てるとき、つい「今の自分の延長線で現実的に届きそうな範囲」に収めてしまう' },
+  { id: 'q3', axis: 'goal', reverse: false, text: '未来のゴールを思い浮かべると、現状とのギャップにワクワクするエネルギーが湧いてくる' },
+  // wantto
+  { id: 'q4', axis: 'wantto', reverse: true,  text: '日々の行動の多くが「〜しなければならない（義務・恐れ）」で動いている感覚がある' },
+  { id: 'q5', axis: 'wantto', reverse: false, text: '誰に強制されなくても、つい夢中になってやってしまう「したいこと」が明確にある' },
+  { id: 'q6', axis: 'wantto', reverse: true,  text: '周囲からどう見られるかを気にして、「いい人・有能な人」を演じて疲れることがある' },
+  // selftalk
+  { id: 'q7', axis: 'selftalk', reverse: true,  text: '失敗したとき、「やっぱり自分はダメだ」「どうせ無理だ」と心の中で自分を責めがちだ' },
+  { id: 'q8', axis: 'selftalk', reverse: false, text: 'うまくいかない出来事があっても「これは自分らしくない、次はこうしよう」と切り替えられる' },
+  { id: 'q9', axis: 'selftalk', reverse: false, text: '朝や日常の中で、自分の未来にとって前向きな言葉を意図的にかけている' },
+  // efficacy
+  { id: 'q10', axis: 'efficacy', reverse: false, text: '「自分なら未知の課題でもなんとか解決策を見つけられる」という根拠のない自信がある' },
+  { id: 'q11', axis: 'efficacy', reverse: true,  text: '過去の失敗やトラウマの記憶がよみがえり、新しい挑戦にブレーキがかかることが多い' },
+  { id: 'q12', axis: 'efficacy', reverse: false, text: '自分の能力やポジションに対して「イエス・アイム・グッド」と素直に認められている' },
+  // shield
+  { id: 'q13', axis: 'shield', reverse: true,  text: '身近な人（家族・上司・友人など）から「やめとけ」「無理だ」と言われると、すぐ揺らいでしまう' },
+  { id: 'q14', axis: 'shield', reverse: false, text: '他人のアドバイスは「過去の自分への評価」だと切り分け、自分の未来の基準で選別できる' },
+  { id: 'q15', axis: 'shield', reverse: false, text: '大事なゴールや夢は、理解のない人に安易に話さず自分の内側で大切に育てている' }
+];
+
+const STORAGE_KEY = 'comfort_zone_studio_v1';
+
+function createDefaultState() {
+  const wheel = {};
+  const goals = {};
+  WHEEL_AREAS.forEach(a => {
+    wheel[a.id] = 5;
+    goals[a.id] = { current: '', future: '' };
+  });
+  const quiz = {};
+  QUIZ_QUESTIONS.forEach(q => { quiz[q.id] = 3; });
+  return {
+    userName: '',
+    wheel,
+    quiz,
+    goals,
+    beyondGoal: '',
+    selfTalks: [
+      { before: '', after: '' },
+      { before: '', after: '' }
+    ],
+    dkSource: '',
+    dkFilter: '',
+    affMain: '',
+    affEmotionMemory: '',
+    affSecret: true,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+let state = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createDefaultState();
+    const parsed = JSON.parse(raw);
+    const def = createDefaultState();
+    return {
+      ...def,
+      ...parsed,
+      wheel: { ...def.wheel, ...(parsed.wheel || {}) },
+      quiz: { ...def.quiz, ...(parsed.quiz || {}) },
+      goals: { ...def.goals, ...(parsed.goals || {}) },
+      selfTalks: Array.isArray(parsed.selfTalks) && parsed.selfTalks.length ? parsed.selfTalks : def.selfTalks
+    };
+  } catch (e) {
+    return createDefaultState();
+  }
+}
+
+function saveState() {
+  state.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+// ============================================================
+// SCORING & DIAGNOSTIC ENGINE
+// ============================================================
+function computeDiagnostics() {
+  // Axis scores (0-100)
+  const axisScores = {};
+  QUIZ_AXES.forEach(ax => {
+    const qs = QUIZ_QUESTIONS.filter(q => q.axis === ax.id);
+    let sum = 0;
+    qs.forEach(q => {
+      const v = Number(state.quiz[q.id] || 3);
+      sum += q.reverse ? (6 - v) : v;
+    });
+    // range: 3..15 -> 0..100
+    axisScores[ax.id] = Math.round(((sum - 3) / 12) * 100);
+  });
+
+  const mindAvg = Math.round(
+    Object.values(axisScores).reduce((a, b) => a + b, 0) / QUIZ_AXES.length
+  );
+
+  // Wheel stats
+  const wheelVals = WHEEL_AREAS.map(a => Number(state.wheel[a.id] || 5));
+  const wheelAvg = +(wheelVals.reduce((a, b) => a + b, 0) / wheelVals.length).toFixed(1);
+  const wheelPct = Math.round((wheelAvg / 10) * 100);
+
+  // Primary Hero Score: 70% Mind Expansion + 30% Wheel Balance
+  const totalScore = Math.round(mindAvg * 0.7 + wheelPct * 0.3);
+
+  // Find lowest axis & lowest wheel area
+  let lowestAxis = QUIZ_AXES[0];
+  QUIZ_AXES.forEach(ax => {
+    if (axisScores[ax.id] < axisScores[lowestAxis.id]) lowestAxis = ax;
+  });
+  let lowestWheel = WHEEL_AREAS[0];
+  WHEEL_AREAS.forEach(a => {
+    if (state.wheel[a.id] < state.wheel[lowestWheel.id]) lowestWheel = a;
+  });
+
+  // Type classification
+  let typeName, typeVerdict, nextAction;
+  if (totalScore >= 78) {
+    typeName = 'ゴール駆動・リーダー型';
+    typeVerdict = 'すでに未来側のコンフォートゾーンが力強く機能しています。今のゴールが現状に飲み込まれる前に、さらに先のゴールへ更新し続けるフェーズです。';
+    nextAction = `最も伸びしろが大きい「${lowestWheel.label}」も含め、Unit 19「さらに先のゴール」を更新してエネルギーを最大化しましょう。`;
+  } else if (totalScore >= 58) {
+    typeName = '覚醒前夜・ブレイクスルー型';
+    typeVerdict = '変化の土台は十分に整っています。あと一歩「ゴールの臨場感（V）」を現状より強くすることで、ホメオスタシスが未来側へ一気に切り替わります。';
+    nextAction = `弱点軸「${lowestAxis.label}（${axisScores[lowestAxis.id]}点）」を意識しつつ、Step 4で11ルールに沿ったアファメーションを仕上げて毎日リハーサルしましょう。`;
+  } else if (axisScores.wantto <= 45) {
+    typeName = 'Have to 消耗・現状縛り型';
+    typeVerdict = '「〜ねばならない（強制的動機）」が潜在能力にブレーキをかけています。まずは他人の期待や常識を一度脇に置き、純粋な「したいこと」を取り戻すのが最優先です。';
+    nextAction = `Step 2で「今の延長線」を捨て、心からワクワクするゴールを置き、Step 3でネガティブなセルフ・トークを即座に書き換える習慣から始めましょう。`;
+  } else {
+    typeName = '現状維持ループ・再設計フェーズ';
+    typeVerdict = '過去の情動記憶がつくったコンフォートゾーンが強く働いている状態です。意志の弱さではなく脳の正常な仕組みなので、ゴールと臨場感の設計から変えれば一気に動きます。';
+    nextAction = `まずは「${lowestAxis.label}（${axisScores[lowestAxis.id]}点）」と「${lowestWheel.label}（${state.wheel[lowestWheel.id]}/10）」に焦点を当て、Step 2で“やり方がまだわからない高いゴール”を1つ置いてみましょう。`;
+  }
+
+  return { totalScore, mindAvg, wheelAvg, wheelPct, axisScores, lowestAxis, lowestWheel, typeName, typeVerdict, nextAction };
+}
+
+// ============================================================
+// 11-RULE AFFIRMATION CHECKER (Unit 18)
+// ============================================================
+function auditAffirmation(text, isSecret) {
+  const t = (text || '').trim();
+  const hasText = t.length > 0;
+
+  const findMatches = (patterns) => patterns.filter(p => t.includes(p));
+
+  // Rule 1: First person
+  const r1Pass = hasText && /(私は|わたしは|僕は|俺は|自分の|私が|僕が|俺が)/.test(t);
+
+  // Rule 2: Positive (no negative/avoidance words)
+  const negWords = findMatches(['したくない', 'なりたくない', 'ないよう', '無理', 'ダメ', '失敗', '不安', '怖い', '嫌い', 'やめる', '減らす', 'なくす', '困らない', '負けない']);
+  const r2Pass = hasText && negWords.length === 0;
+
+  // Rule 3: Present progressive
+  const r3Pass = hasText && /(している|しています|ている|ています|つつある|今まさに|毎日|いつも|続けている|過ごしている|生きている|楽しんでいる|感じている)/.test(t);
+
+  // Rule 4: Already achieved (no desire/ability/obligation forms)
+  const unachievedPatterns = [
+    { label: '〜したい', re: /したい/ },
+    { label: '〜なりたい', re: /なりたい/ },
+    { label: '〜することができる', re: /(することができる|ことができる|できるはず|できるよう|できる。|できる$|できます)/ },
+    { label: '〜ねばならない', re: /(なければならない|ねばならない|しなければ)/ },
+    { label: '〜つもり／目指す', re: /(つもり|目指す|目指して)/ },
+    { label: '〜ほしい', re: /(ほしい|欲しい)/ },
+    { label: '〜だろう／はずだ', re: /(だろう|はずだ|ようにする)/ }
+  ];
+  const unachievedWords = unachievedPatterns.filter(p => p.re.test(t)).map(p => p.label);
+  const r4Pass = hasText && unachievedWords.length === 0 && /(である|だ。|だ$|ている|ています|持っている|叶えている|実現している|いる。|いる$)/.test(t);
+
+  // Rule 5: No comparison
+  const compWords = findMatches(['より上', '人より', '誰より', '他人', '一番', 'トップ', '勝つ', '勝ち', '負けない', '優れて', '抜いて', '比べて']);
+  const r5Pass = hasText && compWords.length === 0;
+
+  // Rule 6: Action words
+  const r6Pass = hasText && /(届け|創り|作り|生み出|働き|話し|選び|導き|動き|行動|挑戦|学び|教え|笑い|過ごし|楽しみ|受け取り|表現|発信|実践|助け|支え|築き|旅し|書き|描き)/.test(t);
+
+  // Rule 7: Emotion words
+  const r7Pass = hasText && /(喜び|うれし|嬉し|誇り|誇らし|感謝|幸せ|幸福|心地よ|穏やか|ワクワク|楽し|充実|感動|安心|満たされ|爽快|自由|愛|自信|晴れやか)/.test(t);
+
+  // Rule 8: Precision (length & no vague words)
+  const vagueWords = findMatches(['なんとなく', 'たぶん', 'いつか', 'できれば', '少し', 'そこそこ', 'まあまあ', '一応', 'とりあえず']);
+  const r8Pass = hasText && t.length >= 45 && vagueWords.length === 0;
+
+  // Rule 9: Balance (multiple life domains mentioned)
+  const domainChecks = [
+    /(仕事|事業|ビジネス|キャリア|価値|顧客|クライアント|成果|才能|チーム)/.test(t),
+    /(お金|収入|経済|資産|豊か|余裕)/.test(t),
+    /(健康|身体|体力|エネルギー|眠り|穏やか|心身)/.test(t),
+    /(家族|パートナー|仲間|友人|人|愛|笑い|信頼)/.test(t),
+    /(時間|自由|旅|趣味|社会|世界|貢献|未来)/.test(t)
+  ];
+  const domainCount = domainChecks.filter(Boolean).length;
+  const r9Pass = hasText && domainCount >= 2;
+
+  // Rule 10: Vivid / Real (sensory, scene, concrete detail)
+  const r10Pass = hasText && t.length >= 60 && /(笑顔|声|景色|光|朝|毎日|空間|手応え|表情|空気|くつろ|リラックス|自然体|実感|目の前|囲まれ|響き)/.test(t);
+
+  // Rule 11: Secret
+  const r11Pass = !!isSecret;
+
+  const rules = [
+    { num: 1, name: '一人称である', pass: r1Pass, tip: r1Pass ? '主語が「私」など一人称で書けています。' : '「私は〜」と一人称を主語にしてください。' },
+    { num: 2, name: '肯定的に書く', pass: r2Pass, tip: !hasText ? '望むことだけを書きます。' : (r2Pass ? '否定語・回避語がなく肯定的です。' : `否定・回避表現（${negWords.join('・')}）を外し、望む状態だけを書いてください。`) },
+    { num: 3, name: '現在進行形で書く', pass: r3Pass, tip: r3Pass ? '「今まさに起こっている」現在進行形になっています。' : '「〜している」「毎日〜している」など現在進行形にしてください。' },
+    { num: 4, name: '「達成している」内容にする', pass: r4Pass, tip: !hasText ? 'すでに叶っている表現にします。' : (r4Pass ? '願望や義務ではなく、すでに達成した表現です。' : (unachievedWords.length ? `NG表現（${unachievedWords.join('・')}）を「私は〜している／持っている」に直してください。` : '文末を「〜している」「〜である」と達成形にしてください。')) },
+    { num: 5, name: '決して比較をしない', pass: r5Pass, tip: r5Pass ? '他人との比較がなく、自分の成長に集中しています。' : `比較表現（${compWords.join('・')}）を削除し、自分だけの基準で書いてください。` },
+    { num: 6, name: '行動を表す言葉を使う', pass: r6Pass, tip: r6Pass ? 'くつろいで成し遂げている行動が描けています。' : '「届けている」「創り出している」「笑い合っている」など具体的な行動を入れてください。' },
+    { num: 7, name: '感情を表す言葉を使う', pass: r7Pass, tip: r7Pass ? '情動を呼び覚ます感情の言葉が入っています。' : '「誇り」「喜び」「感謝」「心地よい」など達成時の感動を表す言葉を入れてください。' },
+    { num: 8, name: '記述の精度を高める', pass: r8Pass, tip: !hasText ? '45文字以上で具体的に書きます。' : (r8Pass ? 'あいまいさがなく、十分な具体性があります。' : (vagueWords.length ? `あいまい語（${vagueWords.join('・')}）を削って明確にしてください。` : `現在${t.length}文字です。45文字以上でより具体的に描写してください。`)) },
+    { num: 9, name: 'バランスをとる', pass: r9Pass, tip: r9Pass ? `${domainCount}つの人生領域が調和よく組み込まれています。` : '仕事だけでなく、健康・家族・時間・経済・社会性など2つ以上の領域を調和させてください。' },
+    { num: 10, name: 'リアルなものにする', pass: r10Pass, tip: r10Pass ? '情景・体感が浮かぶリアルな記述です。' : '60文字以上で、笑顔・手応え・空間・自然体など情景が浮かぶ言葉を加えてください。' },
+    { num: 11, name: '秘密にする', pass: r11Pass, tip: r11Pass ? '他人に共有せず内側で育てる設定になっています。' : 'ドリームキラーを避けるため、下の「秘密にする」にチェックを入れてください。' }
+  ];
+
+  const passed = rules.filter(r => r.pass).length;
+  return { rules, passed, total: 11, scorePct: Math.round((passed / 11) * 100) };
+}
+
+// ============================================================
+// GOAL HEALTH CHECK
+// ============================================================
+function auditGoals() {
+  const filled = WHEEL_AREAS.filter(a => (state.goals[a.id]?.future || '').trim().length > 0);
+  const haveToHits = [];
+  filled.forEach(a => {
+    const txt = state.goals[a.id].future;
+    if (/(なければならない|ねばならない|するべき|すべき|義務|仕方なく)/.test(txt)) {
+      haveToHits.push(a.label);
+    }
+  });
+  return { filledCount: filled.length, total: WHEEL_AREAS.length, haveToHits };
+}
+
+// ============================================================
+// SVG RADAR CHART GENERATOR
+// ============================================================
+function buildRadarSVG(size = 300) {
+  const cx = size / 2;
+  const cy = size / 2;
+  const maxR = size * 0.30;
+  const n = WHEEL_AREAS.length;
+
+  const pt = (i, r) => {
+    const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+    return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+  };
+
+  let gridHtml = '';
+  [2, 4, 6, 8, 10].forEach(level => {
+    const r = (level / 10) * maxR;
+    const pts = WHEEL_AREAS.map((_, i) => pt(i, r).join(',')).join(' ');
+    gridHtml += `<polygon points="${pts}" fill="none" stroke="${level === 10 ? '#C9C4B8' : '#E8E5DC'}" stroke-width="${level === 10 ? 1.2 : 1}"/>`;
+  });
+
+  let axesHtml = '';
+  let labelsHtml = '';
+  const dataPts = [];
+
+  WHEEL_AREAS.forEach((area, i) => {
+    const [x2, y2] = pt(i, maxR);
+    axesHtml += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#E4E1D8" stroke-width="1"/>`;
+
+    const val = Number(state.wheel[area.id] || 5);
+    const [dx, dy] = pt(i, (val / 10) * maxR);
+    dataPts.push([dx, dy]);
+
+    const [lx, ly] = pt(i, maxR + 20);
+    const anchor = Math.abs(lx - cx) < 10 ? 'middle' : (lx > cx ? 'start' : 'end');
+    labelsHtml += `<text x="${lx}" y="${ly + 4}" text-anchor="${anchor}" font-size="11" font-weight="600" fill="#3C4757">${area.label.split('・')[0]}</text>`;
+  });
+
+  const polyPts = dataPts.map(p => p.join(',')).join(' ');
+  const dotsHtml = dataPts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#1B365D" stroke="#FFFFFF" stroke-width="1.5"/>`).join('');
+
+  return `
+    <svg width="${size}" height="${size}" viewBox="-20 0 ${size + 40} ${size}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="バランス・ホイール レーダーチャート">
+      ${gridHtml}
+      ${axesHtml}
+      <polygon points="${polyPts}" fill="rgba(27, 54, 93, 0.16)" stroke="#1B365D" stroke-width="2.2"/>
+      ${dotsHtml}
+      ${labelsHtml}
+    </svg>
+  `;
+}
+
+// ============================================================
+// RENDERING
+// ============================================================
+function renderAll() {
+  document.getElementById('userName').value = state.userName || '';
+  renderStep1();
+  renderStep2();
+  renderStep3();
+  renderStep4();
+  renderStep5();
+}
+
+function renderStep1() {
+  const diag = computeDiagnostics();
+
+  // Hero card
+  document.getElementById('step1Hero').innerHTML = `
+    <div class="score-hero-top">
+      <div>
+        <div class="score-kicker">COMFORT ZONE EXPANSION INDEX</div>
+        <div class="score-big-row">
+          <span class="score-big">${diag.totalScore}</span>
+          <span class="score-denom">/ 100点</span>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="score-badge">${diag.typeName}</div>
+        <div style="font-size:12px; color:rgba(255,255,255,0.7); margin-top:6px;">
+          マインド軸 ${diag.mindAvg}点 ／ ホイール平均 ${diag.wheelAvg} / 10
+        </div>
+      </div>
+    </div>
+    <div class="score-verdict">${diag.typeVerdict}</div>
+    <div class="score-next-box"><strong>次の一手：</strong>${diag.nextAction}</div>
+  `;
+
+  // Wheel sliders
+  document.getElementById('wheelAvgBadge').textContent = `平均 ${diag.wheelAvg} / 10`;
+  document.getElementById('wheelSliders').innerHTML = WHEEL_AREAS.map(a => `
+    <div class="wheel-row">
+      <div class="wheel-name">${a.label}<span class="wheel-hint">${a.hint}</span></div>
+      <input type="range" min="1" max="10" value="${state.wheel[a.id]}" oninput="updateWheel('${a.id}', this.value)">
+      <div class="wheel-val">${state.wheel[a.id]}</div>
+    </div>
+  `).join('');
+
+  // Quiz
+  const answered = QUIZ_QUESTIONS.filter(q => state.quiz[q.id] >= 1 && state.quiz[q.id] <= 5).length;
+  document.getElementById('quizProgressBadge').textContent = `${answered}/${QUIZ_QUESTIONS.length} 回答済`;
+
+  let qHtml = '';
+  QUIZ_AXES.forEach(ax => {
+    const qs = QUIZ_QUESTIONS.filter(q => q.axis === ax.id);
+    qHtml += `<div class="quiz-group-title"><span>${ax.label}</span><span>${ax.unit}</span></div>`;
+    qs.forEach(q => {
+      const val = Number(state.quiz[q.id] || 3);
+      qHtml += `
+        <div class="quiz-item">
+          <div class="quiz-q">${q.text}</div>
+          <div class="likert">
+            ${[1,2,3,4,5].map(n => `
+              <button class="${val === n ? 'selected' : ''}" onclick="updateQuiz('${q.id}', ${n})">
+                ${n}${n===1?' 全く':n===3?' どちらとも':n===5?' 非常に':''}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    });
+  });
+  document.getElementById('quizContainer').innerHTML = qHtml;
+
+  // Radar & Bars
+  document.getElementById('radarStep1').innerHTML = buildRadarSVG(290);
+  document.getElementById('axisBarsStep1').innerHTML = QUIZ_AXES.map(ax => {
+    const s = diag.axisScores[ax.id];
+    const color = s >= 70 ? 'var(--ok)' : (s >= 45 ? 'var(--navy)' : 'var(--warn)');
+    return `
+      <div class="axis-row">
+        <div class="axis-head">
+          <span class="axis-name">${ax.label}</span>
+          <span class="axis-score">${s}点</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" style="width:${s}%; background:${color};"></div></div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderStep2() {
+  renderGoalAudit();
+  document.getElementById('goalsList').innerHTML = WHEEL_AREAS.map(a => {
+    const g = state.goals[a.id] || { current: '', future: '' };
+    const score = state.wheel[a.id];
+    return `
+      <div class="goal-item">
+        <div class="goal-item-head">
+          <span class="goal-cat">${a.label}（現状 ${score}/10）</span>
+          <span style="font-size:11.5px; color:var(--ink-muted);">${a.hint}</span>
+        </div>
+        <div class="goal-grid">
+          <div class="field" style="margin-bottom:0;">
+            <label>今の現状（ステータスクオ）</label>
+            <input type="text" value="${escapeHtml(g.current)}" placeholder="今の状態を一言で" oninput="updateGoal('${a.id}', 'current', this.value)">
+          </div>
+          <div class="field" style="margin-bottom:0;">
+            <label>現状の外側のゴール（100% Want to）</label>
+            <input type="text" value="${escapeHtml(g.future)}" placeholder="達成方法がまだわからないほど高く、ワクワクする未来" oninput="updateGoal('${a.id}', 'future', this.value)">
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+  document.getElementById('beyondGoal').value = state.beyondGoal || '';
+}
+
+function renderGoalAudit() {
+  const ga = auditGoals();
+  let statusPill = ga.filledCount >= 4 && ga.haveToHits.length === 0
+    ? '<span class="pill pill-ok">バランス良好</span>'
+    : '<span class="pill pill-warn">入力・調整中</span>';
+  let msg = `8領域中 <strong>${ga.filledCount}領域</strong> のゴールが設定されています。`;
+  if (ga.haveToHits.length > 0) {
+    msg += ` <span style="color:var(--ng); font-weight:700;">注意：${ga.haveToHits.join('・')}に「〜ねばならない／べき」表現があります。「心からしたいこと」へ書き換えてください（Unit 15）。</span>`;
+  } else if (ga.filledCount < 3) {
+    msg += ' 仕事だけでなく、健康・家族・時間など最低3〜4領域にバランスよく置くとホメオスタシスが安定します。';
+  } else {
+    msg += ' すべてWant toベースで書けています。現状の延長線を超えているかも意識してみましょう。';
+  }
+  document.getElementById('goalAuditBanner').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:6px;">
+      <strong>ゴール健全性チェック（Unit 11, 15, 20）</strong>
+      ${statusPill}
+    </div>
+    <div style="font-size:13px; color:var(--ink-sub);">${msg}</div>
+  `;
+}
+
+function renderStep3() {
+  document.getElementById('selfTalkList').innerHTML = state.selfTalks.map((st, idx) => `
+    <div class="st-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span style="font-size:12px; font-weight:700; color:var(--navy);">書き換え #${idx + 1}</span>
+        ${state.selfTalks.length > 1 ? `<button class="btn btn-sm btn-ghost" onclick="removeSelfTalk(${idx})">削除</button>` : ''}
+      </div>
+      <div class="field" style="margin-bottom:6px;">
+        <label>手放すセルフ・トーク（第1〜2段階：あきらめ・義務）</label>
+        <input type="text" value="${escapeHtml(st.before)}" placeholder="例：どうせ自分には無理だ／また同じ失敗をしてしまった" oninput="updateSelfTalk(${idx}, 'before', this.value)">
+      </div>
+      <div class="st-arrow">↓ 「これは自分らしくない。次はこうする」へ書き換え</div>
+      <div class="field" style="margin-bottom:0;">
+        <label>新しいセルフ・トーク（第4段階：新しい自己イメージ）</label>
+        <input type="text" value="${escapeHtml(st.after)}" placeholder="例：これは本来の自分らしくない。次は落ち着いて核心を伝えられる。私はいつも成長している。" oninput="updateSelfTalk(${idx}, 'after', this.value)">
+      </div>
+    </div>
+  `).join('');
+  document.getElementById('dkSource').value = state.dkSource || '';
+  document.getElementById('dkFilter').value = state.dkFilter || '';
+}
+
+function renderStep4() {
+  document.getElementById('affMain').value = state.affMain || '';
+  document.getElementById('affEmotionMemory').value = state.affEmotionMemory || '';
+  document.getElementById('affSecret').checked = !!state.affSecret;
+  renderAffAudit();
+}
+
+function renderAffAudit() {
+  const res = auditAffirmation(state.affMain, state.affSecret);
+  const badge = document.getElementById('affScoreBadge');
+  badge.textContent = `${res.passed} / ${res.total} クリア（${res.scorePct}点）`;
+  badge.className = 'pill ' + (res.passed >= 9 ? 'pill-ok' : (res.passed >= 6 ? 'pill-warn' : 'pill-ng'));
+
+  document.getElementById('affAuditSummary').textContent =
+    res.passed === 11
+      ? '完璧です！11のルールすべてを満たした、臨場感あふれるアファメーションです。'
+      : `あと ${11 - res.passed} 項目を整えると、無意識（RAS・ホメオスタシス）への浸透力がさらに高まります。`;
+
+  document.getElementById('affRuleList').innerHTML = res.rules.map(r => `
+    <div class="rule-row ${r.pass ? 'pass' : 'fail'}">
+      <div>
+        <div class="rule-name">ルール${r.num}：${r.name}</div>
+        <div class="rule-tip">${r.tip}</div>
+      </div>
+      <span class="pill ${r.pass ? 'pill-ok' : 'pill-ng'}">${r.pass ? 'OK' : '要改善'}</span>
+    </div>
+  `).join('');
+}
+
+function renderStep5() {
+  const diag = computeDiagnostics();
+  const aff = auditAffirmation(state.affMain, state.affSecret);
+  const name = state.userName ? `${state.userName} 様` : '（お名前未入力）';
+  const dateStr = new Date().toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  // Rehearsal preview
+  document.getElementById('rehearsalEmotionPreview').textContent = state.affEmotionMemory
+    ? `呼び起こす情動：${state.affEmotionMemory}`
+    : '（Step 4で「過去の誇らしい情動記憶」を入力するとここに表示されます）';
+  document.getElementById('rehearsalAffPreview').textContent = state.affMain
+    ? state.affMain
+    : '（Step 4であなたのアファメーションを作成すると、ここに静かに表示されます）';
+
+  // Goals table rows
+  const goalRows = WHEEL_AREAS.map(a => {
+    const g = state.goals[a.id] || { current: '', future: '' };
+    return `
+      <tr>
+        <th>${a.label}（${state.wheel[a.id]}/10）</th>
+        <td>${escapeHtml(g.current || '—')}</td>
+        <td><strong>${escapeHtml(g.future || '—')}</strong></td>
+      </tr>
+    `;
+  }).join('');
+
+  // Self-talk rows
+  const stRows = state.selfTalks
+    .filter(s => s.before.trim() || s.after.trim())
+    .map(s => `<tr><td>${escapeHtml(s.before || '—')}</td><td><strong>${escapeHtml(s.after || '—')}</strong></td></tr>`)
+    .join('') || '<tr><td colspan="2" style="color:var(--ink-muted);">未記入</td></tr>';
+
+  document.getElementById('reportSheet').innerHTML = `
+    <div class="report-header">
+      <div>
+        <div style="font-size:11px; letter-spacing:0.12em; color:var(--gold); font-weight:700;">COMFORT ZONE STUDIO — DIAGNOSTIC & DESIGN REPORT</div>
+        <div class="report-title">コンフォートゾーン診断 ＆ 未来構築レポート</div>
+      </div>
+      <div class="report-meta">
+        <div>対象者：<strong>${escapeHtml(name)}</strong></div>
+        <div>作成日：${dateStr}</div>
+      </div>
+    </div>
+
+    <div class="score-hero" style="margin-bottom:22px;">
+      <div class="score-hero-top">
+        <div>
+          <div class="score-kicker">総合コンフォートゾーン拡張スコア</div>
+          <div class="score-big-row">
+            <span class="score-big">${diag.totalScore}</span>
+            <span class="score-denom">/ 100点</span>
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div class="score-badge">${diag.typeName}</div>
+          <div style="font-size:12px; color:rgba(255,255,255,0.75); margin-top:6px;">
+            マインド5軸平均：${diag.mindAvg}点 ／ ホイール平均：${diag.wheelAvg}/10 ／ アファメーション検査：${aff.passed}/11
+          </div>
+        </div>
+      </div>
+      <div class="score-verdict">${diag.typeVerdict}</div>
+      <div class="score-next-box"><strong>最優先アクション：</strong>${diag.nextAction}</div>
+    </div>
+
+    <div class="report-section">
+      <h3>1. バランス・ホイール ＆ マインド5軸の検査結果</h3>
+      <div class="grid-equal" style="align-items:center;">
+        <div class="radar-wrap">${buildRadarSVG(270)}</div>
+        <div>
+          ${QUIZ_AXES.map(ax => {
+            const s = diag.axisScores[ax.id];
+            const color = s >= 70 ? 'var(--ok)' : (s >= 45 ? 'var(--navy)' : 'var(--warn)');
+            return `
+              <div class="axis-row">
+                <div class="axis-head">
+                  <span class="axis-name">${ax.label}</span>
+                  <span class="axis-score">${s}点</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill" style="width:${s}%; background:${color};"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="report-section">
+      <h3>2. 「現状の外側」ゴール一覧（Unit 11, 15, 20）</h3>
+      <table class="report-table">
+        <thead>
+          <tr><th>領域（現状点）</th><th style="width:36%;">今の現状</th><th style="width:46%;">現状の外側のゴール（Want to）</th></tr>
+        </thead>
+        <tbody>${goalRows}</tbody>
+      </table>
+      ${state.beyondGoal ? `<div style="margin-top:10px; padding:10px 12px; background:var(--gold-soft); border-radius:var(--radius-sm); font-size:12.5px;"><strong>さらに先のゴール（Unit 19, 21）：</strong>${escapeHtml(state.beyondGoal)}</div>` : ''}
+    </div>
+
+    <div class="report-section">
+      <h3>3. セルフ・トーク書き換え ＆ ドリームキラー対策（Unit 6, 8, 16）</h3>
+      <table class="report-table">
+        <thead>
+          <tr><th style="width:45%;">手放す言葉（過去の評価）</th><th style="width:55%;">新しいセルフ・トーク（第4段階）</th></tr>
+        </thead>
+        <tbody>${stRows}</tbody>
+      </table>
+      ${(state.dkSource || state.dkFilter) ? `
+        <div style="margin-top:10px; font-size:12.5px; padding:10px 12px; background:var(--surface-sub); border:1px solid var(--border); border-radius:var(--radius-sm);">
+          <div><strong>選別対象：</strong>${escapeHtml(state.dkSource || '—')}</div>
+          <div style="margin-top:4px;"><strong>選別ルール：</strong>${escapeHtml(state.dkFilter || '—')}</div>
+        </div>
+      ` : ''}
+    </div>
+
+    <div class="report-section" style="margin-bottom:0;">
+      <h3>4. アファメーション ＆ 11ルール検査結果（${aff.passed} / 11 クリア）</h3>
+      <div style="padding:14px 16px; background:var(--navy-soft); border-left:3.5px solid var(--navy); border-radius:0 var(--radius-sm) var(--radius-sm) 0; font-family:var(--font-serif); font-size:14.5px; line-height:1.85; white-space:pre-wrap; margin-bottom:12px;">${escapeHtml(state.affMain || '（未作成）')}</div>
+      ${state.affEmotionMemory ? `<div style="font-size:12.5px; color:var(--ink-sub); margin-bottom:12px;"><strong>借りてくる誇らしい情動記憶：</strong>${escapeHtml(state.affEmotionMemory)}</div>` : ''}
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        ${aff.rules.map(r => `<span class="pill ${r.pass ? 'pill-ok' : 'pill-ng'}">${r.pass ? '✓' : '×'} ${r.num}.${r.name}</span>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// INTERACTIONS
+// ============================================================
+function goStep(n) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.step-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(`panel-${n}`).classList.add('active');
+  document.querySelector(`.step-tab[data-step="${n}"]`).classList.add('active');
+  if (n === 5) renderStep5();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updateUserName(val) {
+  state.userName = val;
+  saveState();
+}
+
+function updateWheel(id, val) {
+  state.wheel[id] = Number(val);
+  saveState();
+  renderStep1();
+  renderStep2();
+}
+
+function updateQuiz(id, val) {
+  state.quiz[id] = Number(val);
+  saveState();
+  renderStep1();
+}
+
+function updateGoal(id, field, val) {
+  if (!state.goals[id]) state.goals[id] = { current: '', future: '' };
+  state.goals[id][field] = val;
+  saveState();
+  renderGoalAudit();
+}
+
+function addSelfTalk() {
+  state.selfTalks.push({ before: '', after: '' });
+  saveState();
+  renderStep3();
+}
+
+function removeSelfTalk(idx) {
+  state.selfTalks.splice(idx, 1);
+  saveState();
+  renderStep3();
+}
+
+function updateSelfTalk(idx, field, val) {
+  state.selfTalks[idx][field] = val;
+  saveState();
+}
+
+function insertAffTemplate() {
+  state.affMain = '私は毎日、自分の強みと創造性を存分に発揮して多くの人に大きな価値を届けており、その手応えに深い喜びと誇りを感じている。信頼できる仲間と自然体で笑い合いながら、経済的にも時間的にも豊かな余裕を持って、健康な心身で家族とのかけがえのない時間を楽しんでいる。';
+  state.affEmotionMemory = '自分の仕事が相手に心から喜ばれ、胸が熱くなった瞬間の誇らしさと爽快感。';
+  state.affSecret = true;
+  saveState();
+  renderStep4();
+  showToast('11ルールを満たす例文を挿入しました。自分の言葉に書き換えてください。');
+}
+
+function loadSampleData() {
+  state = {
+    userName: 'サンプル太郎',
+    wheel: { career: 6, finance: 5, health: 6, family: 7, time: 4, growth: 7, social: 6, contrib: 5 },
+    quiz: { q1: 4, q2: 4, q3: 4, q4: 4, q5: 4, q6: 3, q7: 3, q8: 4, q9: 3, q10: 4, q11: 3, q12: 4, q13: 2, q14: 4, q15: 4 },
+    goals: {
+      career:  { current: '目の前の案件対応に追われている', future: '仕組みとチームが自律的に回り、自分は創造的な企画と価値創出に集中している' },
+      finance: { current: '労働時間と収入が連動している', future: '提供する価値の総量で年収1億円規模の豊かな経済基盤を自然に築いている' },
+      health:  { current: '夜型で睡眠リズムが乱れがち', future: '毎日すっきり目覚め、高い集中力と爽快なエネルギーに満ちた心身を保っている' },
+      family:  { current: '忙しくてゆっくり話す時間が少ない', future: '大切な人と穏やかに笑い合い、季節ごとの旅や食卓を心から楽しんでいる' },
+      time:    { current: '予定に追われて余白が少ない', future: '自分の裁量で自由に時間を使い、学びと遊びの余白をたっぷり味わっている' },
+      growth:  { current: '必要な技術だけ都度調べている', future: '世界の最先端の知見を軽やかに吸収し、新しい仕組みを次々と形にしている' },
+      social:  { current: '限られた仕事仲間が中心', future: '高いゴールを応援し合える尊敬する仲間・リーダーたちと刺激的に関わっている' },
+      contrib: { current: '自分のチームの成果が中心', future: '関わるすべての人が自分の可能性を解放できる場と道具を社会に広げている' }
+    },
+    beyondGoal: '自分だけでなく、関わる人や次世代が「現状の枠」にとらわれず、心から望む未来を自分の手でデザインできる社会をつくる。',
+    selfTalks: [
+      { before: '時間が足りない、やることが多すぎる', after: '私は重要なことだけに集中する力がある。余白をつくり、創造的に仕組み化している。' },
+      { before: 'まだ自分には実績が足りないかもしれない', after: '過去は関係ない。私は未来の基準で行動し、必要な力とご縁を自然に引き寄せている。' }
+    ],
+    dkSource: '「今の安定を手放すのは危ない」「現実的に考えなさい」という周囲の常識的な助言',
+    dkFilter: '相手は過去の私を見て心配してくれているだけ。感謝しつつ受け流し、自分の未来の基準で決断する。',
+    affMain: '私は毎日、自分の創造性とリーダーシップを自然体で発揮して世の中に大きな価値を届けており、その手応えに深い喜びと誇りを感じている。信頼できる仲間と笑顔で協働しながら、経済的にも時間的にも豊かな余裕を持ち、健康な心身で大切な人とのかけがえのない時間を楽しんでいる。',
+    affEmotionMemory: '自分の企画と行動が相手に心から感謝され、胸の奥が熱くなったあの誇らしい瞬間。',
+    affSecret: true,
+    updatedAt: new Date().toISOString()
+  };
+  saveState();
+  renderAll();
+  showToast('サンプルデータを読み込みました。Step 5で出力も試せます。');
+}
+
+function resetAll() {
+  if (!confirm('入力内容をすべて初期状態に戻しますか？')) return;
+  state = createDefaultState();
+  saveState();
+  renderAll();
+  goStep(1);
+  showToast('初期化しました。');
+}
+
+// ============================================================
+// REHEARSAL TIMER
+// ============================================================
+let timerTotal = 60;
+let timerLeft = 60;
+let timerInterval = null;
+
+function formatTime(sec) {
+  const m = String(Math.floor(sec / 60)).padStart(2, '0');
+  const s = String(sec % 60).padStart(2, '0');
+  return `${m}:${s}`;
+}
+
+function setTimerSeconds(sec) {
+  stopTimer();
+  timerTotal = sec;
+  timerLeft = sec;
+  document.getElementById('timerDisplay').textContent = formatTime(timerLeft);
+  document.getElementById('timerToggleBtn').textContent = `リハーサル開始（${sec === 60 ? '60秒' : '3分'}）`;
+}
+
+function toggleTimer() {
+  if (timerInterval) {
+    stopTimer();
+  } else {
+    if (timerLeft <= 0) timerLeft = timerTotal;
+    document.getElementById('timerToggleBtn').textContent = '一時停止';
+    timerInterval = setInterval(() => {
+      timerLeft--;
+      document.getElementById('timerDisplay').textContent = formatTime(Math.max(0, timerLeft));
+      if (timerLeft <= 0) {
+        stopTimer();
+        showToast('リハーサル完了！その心地よい情動のまま1日を過ごしましょう。');
+      }
+    }, 1000);
+  }
+}
+
+function stopTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = null;
+  document.getElementById('timerToggleBtn').textContent = timerLeft < timerTotal && timerLeft > 0 ? '再開する' : `リハーサル開始（${timerTotal === 60 ? '60秒' : '3分'}）`;
+}
+
+function resetTimer() {
+  setTimerSeconds(timerTotal);
+}
+
+// ============================================================
+// EXPORTS: MARKDOWN, JSON, PNG CARD
+// ============================================================
+function buildMarkdownReport() {
+  const diag = computeDiagnostics();
+  const aff = auditAffirmation(state.affMain, state.affSecret);
+  const name = state.userName || '（未入力）';
+  const dateStr = new Date().toLocaleDateString('ja-JP');
+
+  let md = `# コンフォートゾーン診断 ＆ 未来構築レポート\n\n`;
+  md += `- **対象者**: ${name}\n`;
+  md += `- **作成日**: ${dateStr}\n`;
+  md += `- **総合コンフォートゾーン拡張スコア**: **${diag.totalScore} / 100点**（${diag.typeName}）\n`;
+  md += `- **診断コメント**: ${diag.typeVerdict}\n`;
+  md += `- **最優先アクション**: ${diag.nextAction}\n\n`;
+
+  md += `## 1. マインド5軸の検査結果（平均 ${diag.mindAvg}点）\n\n`;
+  QUIZ_AXES.forEach(ax => {
+    md += `- ${ax.label}（${ax.unit}）: **${diag.axisScores[ax.id]}点**\n`;
+  });
+
+  md += `\n## 2. バランス・ホイール ＆ 現状の外側のゴール（平均 ${diag.wheelAvg}/10）\n\n`;
+  md += `| 領域 | 現状点 | 今の現状 | 現状の外側のゴール（Want to） |\n|---|---:|---|---|\n`;
+  WHEEL_AREAS.forEach(a => {
+    const g = state.goals[a.id] || { current: '', future: '' };
+    md += `| ${a.label} | ${state.wheel[a.id]}/10 | ${(g.current || '—').replace(/\|/g, '｜')} | ${(g.future || '—').replace(/\|/g, '｜')} |\n`;
+  });
+  if (state.beyondGoal) {
+    md += `\n**さらに先のゴール（Unit 19, 21）**: ${state.beyondGoal}\n`;
+  }
+
+  md += `\n## 3. セルフ・トーク書き換え ＆ ドリームキラー対策\n\n`;
+  state.selfTalks.forEach((s, i) => {
+    if (s.before.trim() || s.after.trim()) {
+      md += `- **#${i + 1}** 「${s.before || '—'}」 → **「${s.after || '—'}」**\n`;
+    }
+  });
+  if (state.dkSource || state.dkFilter) {
+    md += `- **ドリームキラー選別対象**: ${state.dkSource || '—'}\n`;
+    md += `- **選別ルール**: ${state.dkFilter || '—'}\n`;
+  }
+
+  md += `\n## 4. アファメーション ＆ 11ルール検査結果（${aff.passed} / 11 クリア）\n\n`;
+  md += `> ${(state.affMain || '（未作成）').replace(/\n/g, '\n> ')}\n\n`;
+  if (state.affEmotionMemory) {
+    md += `- **借りてくる誇らしい情動記憶**: ${state.affEmotionMemory}\n\n`;
+  }
+  aff.rules.forEach(r => {
+    md += `- [${r.pass ? 'x' : ' '}] ルール${r.num} ${r.name}：${r.tip}\n`;
+  });
+
+  return md;
+}
+
+function copyMarkdownReport() {
+  const md = buildMarkdownReport();
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(md).then(() => {
+      showToast('Markdownレポートをクリップボードにコピーしました！');
+    }).catch(() => fallbackCopy(md));
+  } else {
+    fallbackCopy(md);
+  }
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  showToast('Markdownレポートをコピーしました！');
+}
+
+function downloadMarkdownReport() {
+  const md = buildMarkdownReport();
+  const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+  const name = (state.userName || 'report').replace(/[\\/:*?"<>|\s]/g, '_');
+  triggerDownload(blob, `comfort_zone_report_${name}.md`);
+  showToast('Markdownファイル（.md）を保存しました！');
+}
+
+function exportJsonData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const name = (state.userName || 'data').replace(/[\\/:*?"<>|\s]/g, '_');
+  triggerDownload(blob, `comfort_zone_data_${name}.json`);
+  showToast('JSONデータを保存しました！');
+}
+
+function importJsonData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      const def = createDefaultState();
+      state = {
+        ...def,
+        ...parsed,
+        wheel: { ...def.wheel, ...(parsed.wheel || {}) },
+        quiz: { ...def.quiz, ...(parsed.quiz || {}) },
+        goals: { ...def.goals, ...(parsed.goals || {}) }
+      };
+      saveState();
+      renderAll();
+      showToast('JSONデータを読み込みました！');
+    } catch (err) {
+      showToast('JSONの読み込みに失敗しました。ファイルを確認してください。');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function downloadPngCard() {
+  const canvas = document.getElementById('exportCanvas');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width;
+  const H = canvas.height;
+  const diag = computeDiagnostics();
+  const aff = auditAffirmation(state.affMain, state.affSecret);
+  const dateStr = new Date().toLocaleDateString('ja-JP');
+
+  // Background
+  ctx.fillStyle = '#F6F5F0';
+  ctx.fillRect(0, 0, W, H);
+
+  // Outer Card
+  ctx.fillStyle = '#FFFFFF';
+  roundRect(ctx, 48, 48, W - 96, H - 96, 24);
+  ctx.fill();
+  ctx.strokeStyle = '#E4E1D8';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Header Navy Banner
+  const grad = ctx.createLinearGradient(48, 48, W - 48, 340);
+  grad.addColorStop(0, '#172A46');
+  grad.addColorStop(1, '#1F3E68');
+  ctx.fillStyle = grad;
+  roundRectTop(ctx, 48, 48, W - 96, 300, 24);
+  ctx.fill();
+
+  ctx.fillStyle = '#D9C08F';
+  ctx.font = '700 20px "Hiragino Sans", sans-serif';
+  ctx.fillText('COMFORT ZONE STUDIO  |  DIAGNOSTIC CARD', 96, 110);
+
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '700 36px "Hiragino Mincho ProN", serif';
+  ctx.fillText(`${state.userName ? state.userName + ' 様の' : ''}コンフォートゾーン診断結果`, 96, 165);
+
+  ctx.fillStyle = 'rgba(255,255,255,0.7)';
+  ctx.font = '500 20px "Hiragino Sans", sans-serif';
+  ctx.fillText(`作成日：${dateStr}   ／   タイプ：${diag.typeName}`, 96, 208);
+
+  // Hero Score
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 96px "Hiragino Sans", sans-serif';
+  ctx.fillText(`${diag.totalScore}`, 96, 315);
+  ctx.fillStyle = 'rgba(255,255,255,0.65)';
+  ctx.font = '600 30px "Hiragino Sans", sans-serif';
+  ctx.fillText('/ 100点', 240, 310);
+
+  // Sub metrics
+  ctx.fillStyle = '#F2DFB8';
+  ctx.font = '600 22px "Hiragino Sans", sans-serif';
+  ctx.fillText(`マインド5軸：${diag.mindAvg}点   ／   ホイール平均：${diag.wheelAvg}/10   ／   アファメーション：${aff.passed}/11`, 420, 305);
+
+  // Draw Radar Chart on left
+  const rcx = 310, rcy = 620, maxR = 175;
+  const n = WHEEL_AREAS.length;
+  const pt = (i, r) => {
+    const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+    return [rcx + r * Math.cos(angle), rcy + r * Math.sin(angle)];
+  };
+
+  [2, 4, 6, 8, 10].forEach(lv => {
+    ctx.beginPath();
+    WHEEL_AREAS.forEach((_, i) => {
+      const [x, y] = pt(i, (lv / 10) * maxR);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+    ctx.strokeStyle = lv === 10 ? '#C9C4B8' : '#E8E5DC';
+    ctx.lineWidth = lv === 10 ? 2 : 1.5;
+    ctx.stroke();
+  });
+
+  WHEEL_AREAS.forEach((a, i) => {
+    const [x2, y2] = pt(i, maxR);
+    ctx.beginPath();
+    ctx.moveTo(rcx, rcy);
+    ctx.lineTo(x2, y2);
+    ctx.strokeStyle = '#E4E1D8';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+
+    const [lx, ly] = pt(i, maxR + 36);
+    ctx.fillStyle = '#3C4757';
+    ctx.font = '700 20px "Hiragino Sans", sans-serif';
+    ctx.textAlign = Math.abs(lx - rcx) < 15 ? 'center' : (lx > rcx ? 'left' : 'right');
+    ctx.fillText(a.label.split('・')[0], lx, ly + 7);
+  });
+  ctx.textAlign = 'left';
+
+  ctx.beginPath();
+  WHEEL_AREAS.forEach((a, i) => {
+    const [x, y] = pt(i, (Number(state.wheel[a.id] || 5) / 10) * maxR);
+    i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+  });
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(27, 54, 93, 0.18)';
+  ctx.fill();
+  ctx.strokeStyle = '#1B365D';
+  ctx.lineWidth = 3.5;
+  ctx.stroke();
+
+  // Draw 5-axis bars on right
+  let bx = 590, by = 435;
+  ctx.fillStyle = '#1B365D';
+  ctx.font = '700 24px "Hiragino Sans", sans-serif';
+  ctx.fillText('マインド5軸の検査スコア', bx, by);
+  by += 44;
+
+  QUIZ_AXES.forEach(ax => {
+    const s = diag.axisScores[ax.id];
+    ctx.fillStyle = '#17202E';
+    ctx.font = '600 21px "Hiragino Sans", sans-serif';
+    ctx.fillText(ax.label, bx, by);
+    ctx.fillStyle = '#1B365D';
+    ctx.font = '700 21px "Hiragino Sans", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText(`${s}点`, W - 96, by);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = '#ECEAE2';
+    roundRect(ctx, bx, by + 12, W - 96 - bx, 14, 7);
+    ctx.fill();
+
+    ctx.fillStyle = s >= 70 ? '#1D7356' : (s >= 45 ? '#1B365D' : '#B26E16');
+    roundRect(ctx, bx, by + 12, Math.max(14, ((W - 96 - bx) * s) / 100), 14, 7);
+    ctx.fill();
+    by += 68;
+  });
+
+  // Next Action Box
+  ctx.fillStyle = '#FBF6EC';
+  roundRect(ctx, 96, 875, W - 192, 130, 14);
+  ctx.fill();
+  ctx.fillStyle = '#A98245';
+  ctx.fillRect(96, 875, 8, 130);
+  ctx.fillStyle = '#8C6830';
+  ctx.font = '700 20px "Hiragino Sans", sans-serif';
+  ctx.fillText('最優先アクション', 124, 915);
+  ctx.fillStyle = '#17202E';
+  ctx.font = '500 21px "Hiragino Sans", sans-serif';
+  wrapCanvasText(ctx, diag.nextAction, 124, 952, W - 244, 30, 2);
+
+  // Affirmation Box
+  ctx.fillStyle = '#EEF3F9';
+  roundRect(ctx, 96, 1035, W - 192, 310, 14);
+  ctx.fill();
+  ctx.fillStyle = '#1B365D';
+  ctx.fillRect(96, 1035, 8, 310);
+  ctx.font = '700 22px "Hiragino Sans", sans-serif';
+  ctx.fillText(`私のアファメーション（11ルール検査：${aff.passed} / 11 クリア）`, 124, 1080);
+
+  ctx.fillStyle = '#17202E';
+  ctx.font = '500 24px "Hiragino Mincho ProN", serif';
+  wrapCanvasText(ctx, state.affMain || '（Step 4でアファメーションを作成するとここに表示されます）', 124, 1130, W - 244, 40, 5);
+
+  // Footer
+  ctx.fillStyle = '#7C8696';
+  ctx.font = '500 18px "Hiragino Sans", sans-serif';
+  ctx.fillText('Based on 『新版 コンフォートゾーンの作り方』 — COMFORT ZONE STUDIO', 96, H - 90);
+
+  canvas.toBlob((blob) => {
+    const name = (state.userName || 'card').replace(/[\\/:*?"<>|\s]/g, '_');
+    triggerDownload(blob, `comfort_zone_card_${name}.png`);
+    showToast('高解像度の診断カード画像（PNG）を保存しました！');
+  }, 'image/png');
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function roundRectTop(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.lineTo(x + w, y + h);
+  ctx.lineTo(x, y + h);
+  ctx.lineTo(x, y + r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+  const chars = Array.from(text.replace(/\n/g, ' '));
+  let line = '';
+  let linesDrawn = 0;
+  for (let i = 0; i < chars.length; i++) {
+    const test = line + chars[i];
+    if (ctx.measureText(test).width > maxWidth && line) {
+      linesDrawn++;
+      if (linesDrawn >= maxLines) {
+        ctx.fillText(line.slice(0, -1) + '…', x, y);
+        return;
+      }
+      ctx.fillText(line, x, y);
+      line = chars[i];
+      y += lineHeight;
+    } else {
+      line = test;
+    }
+  }
+  if (line) ctx.fillText(line, x, y);
+}
+
+function triggerDownload(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+}
+
+// Init
+renderAll();
+</script>
+</body>
+</html>
