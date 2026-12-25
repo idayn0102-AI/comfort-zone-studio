@@ -35,6 +35,10 @@
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
   body {
     font-family: var(--font-sans);
     background: var(--bg);
@@ -64,7 +68,8 @@
   .brand {
     display: flex;
     align-items: baseline;
-    gap: 12px;
+    gap: 8px 12px;
+    flex-wrap: wrap;
   }
   .brand-title {
     font-family: var(--font-serif);
@@ -237,17 +242,25 @@
   /* Cards & Grid */
   .grid-2 {
     display: grid;
-    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: 20px;
     align-items: start;
   }
   .grid-equal {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 20px;
   }
   @media (max-width: 860px) {
-    .grid-2, .grid-equal { grid-template-columns: 1fr; }
+    .grid-2, .grid-equal { grid-template-columns: minmax(0, 1fr); }
+    .container { padding: 18px 14px 64px; }
+    .card { padding: 16px; }
+    .score-hero { padding: 20px 16px; }
+    .score-big { font-size: 44px; }
+    .section-title { font-size: 20px; }
+    .topbar-inner { padding: 12px 14px; }
+    .likert { gap: 4px; }
+    .likert button { font-size: 10.5px; padding: 7px 2px; }
   }
 
   .card {
